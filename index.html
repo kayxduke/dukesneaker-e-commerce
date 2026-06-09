@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#f7f4ef] text-[#1a1714] min-h-screen">
+  <!-- NAV -->
+  <nav class="flex items-center justify-between px-12 py-5 border-b border-black/[0.07]">
+    <a href="#" class="logo text-xl tracking-tight no-underline text-[#1a1714]">sneakers</a>
+
+    <ul class="hidden md:flex items-center gap-9 list-none m-0 p-0">
+      <li><a href="#" class="text-[13px] text-[#6b6460] hover:text-[#1a1714]  transition-colors">Collections</a></li>
+      <li><a href="#" class="text-[13px] text-[#6b6460] hover:text-[#1a1714]  transition-colors">Men</a></li>
+      <li><a href="#" class="text-[13px] text-[#6b6460] hover:text-[#1a1714] transition-colors">Women</a></li>
+      <li><a href="#" class="text-[13px] text-[#6b6460] hover:text-[#1a1714]  transition-colors">About</a></li>
+      <li><a href="#" class="text-[13px] text-[#6b6460] hover:text-[#1a1714]  transition-colors">Contact</a></li>
+    </ul>
+
+    <div class="flex items-center gap-5">
+      
+      <button class="relative bg-transparent border-none p-1 cursor-pointer text-[#1a1714]">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.4 6h12.8M10 21a1 1 0 1 0 2 0m7 0a1 1 0 1 0 2 0"/>
+        </svg>
+        <span class="absolute -top-1 -right-1 bg-[#e07a34] text-white text-[9px] font-semibold w-4 h-4 rounded-full flex items-center justify-center">3</span>
+      </button>
+      <!-- Avatar -->
+      <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-transparent hover:border-[#e07a34] transition-all cursor-pointer">
+        <img src="https://i.pravatar.cc/80?img=52" alt="User" class="w-full h-full object-cover"/>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="max-w-5xl mx-auto px-12 py-16 grid grid-cols-1 md:grid-cols-2 gap-20 items-start">
+
+    <!-- ── GALLERY ── -->
+    <div class="flex flex-col gap-4">
+
+      <!-- Main image -->
+      <div class="rounded-2xl overflow-hidden bg-[#ede8e0] aspect-square w-full">
+        <img
+          id="mainImg"
+          src="IMAGE_1.jpg"
+          alt="Sneaker"
+          class="w-full h-full object-cover block"
+        />
+      </div>
+
+      <!-- Thumbnails  -->
+      <div class="grid grid-cols-4 gap-3">
+
+        <button onclick="pick(this, 'IMAGE_1.jpg')"
+          class="thumb active-thumb rounded-xl overflow-hidden aspect-square bg-[#ede8e0] border-2 border-[#e07a34] p-0 cursor-pointer">
+          <img src="IMAGE_1.jpg" alt="" class="w-full h-full object-cover block"/>
+        </button>
+
+        <button onclick="pick(this, 'IMAGE_2.jpg')"
+          class="thumb rounded-xl overflow-hidden aspect-square bg-[#ede8e0] border-2 border-transparent p-0 cursor-pointer">
+          <img src="IMAGE_2.jpg" alt="" class="w-full h-full object-cover block"/>
+        </button>
+
+        <button onclick="pick(this, 'IMAGE_3.jpg')"
+          class="thumb rounded-xl overflow-hidden aspect-square bg-[#ede8e0] border-2 border-transparent p-0 cursor-pointer">
+          <img src="IMAGE_3.jpg" alt="" class="w-full h-full object-cover block"/>
+        </button>
+
+        <button onclick="pick(this, 'IMAGE_4.jpg')"
+          class="thumb rounded-xl overflow-hidden aspect-square bg-[#ede8e0] border-2 border-transparent p-0 cursor-pointer">
+          <img src="IMAGE_4.jpg" alt="" class="w-full h-full object-cover block"/>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- ── PRODUCT INFO ── -->
+    <div class="flex flex-col gap-5 pt-2">
+
+      <p class="text-[11px] font-medium tracking-[0.14em] uppercase text-[#e07a34] m-0">
+        Sneaker Company
+      </p>
+
+      <h1 class="text-[42px] leading-[1.1] font-normal text-[#1a1714] m-0">
+        Fall Limited<br/>Edition Sneakers
+      </h1>
+
+      <p class="text-[14px] leading-relaxed text-[#6b6460] font-light max-w-sm m-0">
+        Low-profile sneakers built for everyday wear. Durable rubber outer sole,
+        premium leather upper — made to handle whatever the season brings.
+      </p>
+
+      <hr class="border-0 border-t border-black/[0.08] my-1"/>
+
+      <!-- Price -->
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="text-[28px] font-medium">$125.00</span>
+          <span class="bg-[#e07a34] text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full">50% OFF</span>
+        </div>
+        <p class="text-[13px] text-[#c4b49a] line-through mt-1 m-0">$250.00</p>
+      </div>
+
+      <!-- Qty + Add to Cart -->
+      <div class="flex gap-3 items-center mt-1">
+
+        <div class="flex items-center bg-[#eee9e2] rounded-xl h-[52px] overflow-hidden">
+          <button onclick="chg(-1)" class="w-11 h-full text-lg font-light text-[#1a1714] hover:bg-black/[0.06] border-none bg-transparent cursor-pointer transition-colors">−</button>
+          <span id="qty" class="min-w-[36px] text-center text-[15px] font-medium select-none">1</span>
+          <button onclick="chg(1)"  class="w-11 h-full text-lg font-light text-[#1a1714] hover:bg-black/[0.06] border-none bg-transparent cursor-pointer transition-colors">+</button>
+        </div>
+
+        <button class="add-btn flex-1 h-[52px] bg-[#1a1714] hover:bg-[#e07a34] text-white text-[14px] font-medium tracking-wide rounded-xl border-none cursor-pointer">
+          Add to Cart
+        </button>
+
+      </div>
+    </div>
+    <script>
+    // Swap main image and highlight active thumbnail
+    function pick(btn, src) {
+      document.getElementById('mainImg').src = src;
+      document.querySelectorAll('.thumb').forEach(t => {
+        t.classList.remove('border-[#e07a34]');
+        t.classList.add('border-transparent');
+      });
+      btn.classList.remove('border-transparent');
+      btn.classList.add('border-[#e07a34]');
+    }
+ 
+    // Quantity counter
+    let q = 1;
+    function chg(d) {
+      q = Math.max(1, q + d);
+      document.getElementById('qty').textContent = q;
+    }
+  </script>
+
+  </main>
+</body>
+</html>
